@@ -138,7 +138,16 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 </div>
 
 <script>
-fetch('outils.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(D => {
+const APPLI = 'https://script.google.com/macros/s/AKfycbxD7vDiEnUmL2YK2G5YtIbnLPUjoLHbEDZ8W9hh7ixvdtf0hJRBnEX25S5eURObH8kx/exec?outils=1';
+Promise.all([
+  fetch('outils.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),
+  fetch(APPLI).then(r=>r.json()).catch(()=>[])
+]).then(([D, ajouts]) => {
+for (const o of Array.isArray(ajouts) ? ajouts : []) {
+  if (!o || !o.id || !o.n) continue;
+  if (o.k === 's') D.supports.unshift({id:String(o.id), n:o.n, cat:o.t || 'Ajouté depuis l\'appli', p:o.p || '', l:/^https?:\/\//.test(o.l||'') ? o.l : '', app:1});
+  else D.acts.unshift({id:String(o.id), n:o.n, t:o.t || '', o:o.o || '', d:o.d || '', p:o.p || '', m:o.m || '', u:'', at:[], dr:Array.isArray(o.dr) ? o.dr : [], app:1});
+}
 {
 
 const $ = s => document.querySelector(s);
@@ -212,7 +221,8 @@ function detail(id) {
     h += `<h4>Utilisée dans ${x.at.length ? plural(x.at.length, 'atelier') : 'aucun atelier relié'}</h4>`;
     h += x.at.length ? `<ul class="links">${ateliersOf(x).map(w => li(w, w.j ? byId[w.j].n : '')).join('')}</ul>` : '';
     if (js.length) h += `<h4>Dans les journées</h4><ul class="links">${js.map(j => li(j, j.f)).join('')}</ul>`;
-    if (x.u) h += `<p class="note">Repérée aussi dans : ${esc(x.u)}</p>`;
+    if (x.app) h += '<p class="note">Ajoutée depuis l\'appli par la coordination.</p>';
+    else if (x.u) h += `<p class="note">Repérée aussi dans : ${esc(x.u)}</p>`;
   } else if (k === 'w') {
     const j = x.j && byId[x.j];
     h += `<p class="trail">${j ? `Fait partie de <a href="#${j.id}">${esc(j.n)}</a>` : x.pt ? 'Contexte : ' + esc(x.pt) : ''}</p>`;
@@ -227,7 +237,7 @@ function detail(id) {
   } else {
     h += `<dl>${row('Catégorie', x.cat)}${row('Public', x.p)}</dl>`;
   }
-  if (k === 's') h += '<p class="note">Ce support est disponible auprès de l\'équipe Dycie.</p>';
+  if (k === 's') h += x.l ? `<p><a href="${esc(x.l)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--deep);color:var(--onDeep);font-weight:800;text-decoration:none">🔗 Ouvrir le support</a></p>` : '<p class="note">Ce support est disponible auprès de l\'équipe Dycie.</p>';
   $('#s-body').innerHTML = h;
   const s = $('#sheet'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
   s.querySelector('article').scrollTop = 0; s.querySelector('article').focus();
