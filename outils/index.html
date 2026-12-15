@@ -93,6 +93,31 @@ ol.steps li::marker{color:var(--deep);font-weight:900;font-family:Nunito,sans-se
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){#sheet.on article{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:.4}}}
 html.seul body > *:not(#sheet):not(script){display:none!important}
+html.seul #sheet .veil{background:var(--bg)}
+html.seul #sheet article{width:100%;left:0;margin:0 auto;padding:0 0 48px;box-shadow:none;background:var(--bg)}
+html.seul #sheet .close{display:none}
+.fs-top{background:var(--deep);color:var(--onDeep);padding:18px max(18px,5vw) 30px;border-radius:0 0 28px 28px}
+.fs-top>*{max-width:640px;margin-inline:auto}
+.fs-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;background:none;color:inherit;font:800 15px Nunito,sans-serif;cursor:pointer}
+.fs-ic{font-size:44px;line-height:1;margin:18px 0 6px}
+.fs-kind{font:900 13px Nunito,sans-serif;letter-spacing:.07em;text-transform:uppercase;opacity:.85;margin:0}
+.fs-top h3{color:inherit!important;font-size:clamp(30px,7vw,40px)!important;margin:4px 0 0!important}
+.fs-body{max-width:640px;margin:-14px auto 0;padding:0 max(16px,4vw);display:grid;gap:16px}
+.fs-goal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgb(16 41 42 / .08)}
+.fs-goal b{display:block;font:900 13px Nunito,sans-serif;color:var(--acc);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.fs-goal p{margin:0;font-size:18px}
+.fs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fs-chips span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:15px}
+.fs-body h4{font:900 20px Nunito,sans-serif;margin:8px 0 0;color:var(--deep)}
+ol.fs-steps{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:0}
+ol.fs-steps li{counter-increment:n;position:relative;padding:0 0 18px 52px;min-height:40px}
+ol.fs-steps li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--onDeep);display:grid;place-items:center;font:900 16px Nunito,sans-serif}
+ol.fs-steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+ol.fs-steps li:last-child::after{display:none}
+ol.fs-steps li>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+ol.fs-steps a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;font-weight:700}
+ol.fs-steps a em{font-style:normal;font-weight:400;font-size:13px;color:var(--soft)}
+.fs-vx{background:var(--info);border-radius:16px;padding:12px 16px;margin:0}
 </style>
 </head>
 <body>
@@ -224,8 +249,35 @@ const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
 const steps = x => (x.dr && x.dr.length ? `<h4>Déroulé</h4><ol class="steps">${x.dr.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : (x.vx ? '' : '<p class="note">Le déroulé de cette activité n\'est pas encore écrit.</p>')) + (x.vx && x.vx.length ? `<h4>${x.dr && x.dr.length ? 'Variantes' : 'Déroulé'}</h4>${x.vx.map(s => `<p class="vx">${esc(s)}</p>`).join('')}` : '');
 const li = (x, sub) => `<li><a href="#${x.id}"><span>${esc(x.n)}</span>${sub ? `<em>${esc(sub)}</em>` : ''}</a></li>`;
 
+const ICONE = {'Brise-glace':'🧊','Énergiseur':'⚡','Cohésion & coopération':'🤝','Intelligence collective':'💡','Créativité':'🎨','Expression & émotions':'🎭','Prise de parole':'🎤',"Posture d'animateur":'🧑‍🏫','Réflexion & positionnement':'🧭','Appartenance':'🏠','Médiation & conflits':'🕊️','Pair-aidance':'🫶','Accrochage':'🎒','Mener un projet':'🚀','Clôture & évaluation':'🏁'};
+function detailSeul(x) {
+  const k = x.id[0], ic = k === 'a' ? (ICONE[x.t] || '🧩') : k === 'w' ? '🧰' : k === 'j' ? '📅' : '📄';
+  const chip = (e, v) => v ? `<span>${e} ${esc(v)}</span>` : '';
+  let h = `<div class="fs-top"><div><button type="button" class="fs-back" data-back>← Retour à l'agenda</button></div><div><p class="fs-ic" aria-hidden="true">${ic}</p><p class="fs-kind">${KIND[k]}${k === 'a' && x.t ? ' · ' + esc(x.t) : ''}</p><h3 id="s-title">${esc(x.n)}</h3></div></div><div class="fs-body">`;
+  const but = k === 'a' ? x.o : k === 'w' ? (x.ds || x.th) : k === 'j' ? x.tx : x.cat;
+  if (but) h += `<div class="fs-goal"><b>${k === 'a' ? 'Objectif' : k === 'w' ? 'En bref' : k === 'j' ? 'Programme' : 'Catégorie'}</b><p>${esc(but)}</p></div>`;
+  const chips = chip('⏱️', x.d || x.f) + chip('👥', x.p) + chip('🎒', x.m);
+  if (chips) h += `<div class="fs-chips">${chips}</div>`;
+  if (k === 'a') {
+    if (x.dr && x.dr.length) h += `<h4>Déroulé</h4><ol class="fs-steps">${x.dr.map(s => `<li><div>${esc(s)}</div></li>`).join('')}</ol>`;
+    if (x.vx && x.vx.length) h += `<h4>${x.dr && x.dr.length ? 'Variantes' : 'Déroulé'}</h4>${x.vx.map(s => `<p class="fs-vx">${esc(s)}</p>`).join('')}`;
+  } else if (k === 'w' && x.it.length) {
+    h += `<h4>Les ${x.it.length} étapes</h4><ol class="fs-steps">${x.it.map(i => i.a && byId[i.a] ? `<li><div><a href="#${i.a}"><span>${esc(byId[i.a].n)}</span><em>${esc(byId[i.a].t || '')} ›</em></a></div></li>` : `<li><div>${esc(i.n)}</div></li>`).join('')}</ol>`;
+  } else if (k === 'j' && x.w.length) {
+    h += `<h4>Les ateliers</h4><ol class="fs-steps">${x.w.map(id => `<li><div><a href="#${id}"><span>${esc(byId[id].n)}</span><em>${esc(byId[id].d || '')} ›</em></a></div></li>`).join('')}</ol>`;
+  } else if (k === 's') {
+    h += x.l ? `<p><a class="fs-back" style="background:var(--deep);color:var(--onDeep);border-color:var(--deep);text-decoration:none" href="${esc(x.l)}" target="_blank" rel="noopener">🔗 Ouvrir le support</a></p>` : '<p class="note">Ce support est disponible auprès de l\'équipe Dycie.</p>';
+  }
+  return h + '</div>';
+}
 function detail(id) {
   const x = byId[id]; if (!x) return close(true);
+  if (SEUL) {
+    $('#s-body').innerHTML = detailSeul(x);
+    const s = $('#sheet'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
+    s.querySelector('article').scrollTop = 0; s.querySelector('article').focus();
+    return;
+  }
   const k = id[0]; let h = `<p class="kind">${KIND[k]}${k === 'a' && x.t ? ' · ' + esc(x.t) : ''}</p><h3 id="s-title">${esc(x.n)}</h3>`;
   if (k === 'a') {
     const js = journeesOfAct(x);
@@ -274,6 +326,7 @@ document.querySelectorAll('.levels button').forEach(b => b.addEventListener('cli
 ['#q', '#f-type', '#f-pub', '#f-dur'].forEach(s => $(s).addEventListener('input', render));
 $('#reset').addEventListener('click', () => { $('#q').value = ''; ['#f-type', '#f-pub', '#f-dur'].forEach(s => $(s).value = ''); render(); });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close()));
+$('#s-body').addEventListener('click', e => { if (e.target.closest('[data-back]')) versAgenda(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) close(); });
 window.addEventListener('hashchange', route);
 route();
