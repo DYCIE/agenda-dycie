@@ -92,6 +92,7 @@ ol.steps li::marker{color:var(--deep);font-weight:900;font-family:Nunito,sans-se
 .ds{margin-top:14px}
 footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){#sheet.on article{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:.4}}}
+html.seul body > *:not(#sheet):not(script){display:none!important}
 </style>
 </head>
 <body>
@@ -138,6 +139,11 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:
 </div>
 
 <script>
+// Ouvert depuis l'agenda (bulle « Les outils de l'animation » ou e-mail) : seulement la fiche, et la croix ramène à l'agenda.
+const SEUL = new URLSearchParams(location.search).has('fiche');
+const AGENDA = 'https://dycie.github.io/agenda-dycie/';
+const versAgenda = () => { location.href = AGENDA; };
+if (SEUL) document.documentElement.classList.add('seul');
 const APPLI = 'https://script.google.com/macros/s/AKfycbxD7vDiEnUmL2YK2G5YtIbnLPUjoLHbEDZ8W9hh7ixvdtf0hJRBnEX25S5eURObH8kx/exec?outils=1';
 Promise.all([
   fetch('outils.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()),
@@ -251,6 +257,7 @@ function detail(id) {
   if (v !== view) { view = v; render(); }
 }
 function close(replace) {
+  if (SEUL) return versAgenda();
   const s = $('#sheet'); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true');
   if (replace !== false && /^#[awjs]-/.test(location.hash)) history.pushState(null, '', '#' + view);
 }
@@ -259,6 +266,7 @@ function route() {
   const h = location.hash.slice(1);
   if (VIEWS[h]) { view = h; close(false); render(); }
   else if (/^[awjs]-/.test(h)) detail(h);
+  else if (SEUL) versAgenda();
   else { close(false); render(); }
 }
 
