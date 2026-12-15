@@ -146,7 +146,13 @@ Promise.all([
 for (const o of Array.isArray(ajouts) ? ajouts : []) {
   if (!o || !o.id || !o.n) continue;
   if (o.k === 's') D.supports.unshift({id:String(o.id), n:o.n, cat:o.t || 'Ajouté depuis l\'appli', p:o.p || '', l:/^https?:\/\//.test(o.l||'') ? o.l : '', app:1});
+  else if (o.k === 'w') D.ateliers.unshift({id:String(o.id), n:o.n, th:o.t || '', d:o.d || '', p:o.p || '', pt:'Atelier créé dans l\'appli', j:null, ds:o.o || '', app:1,
+    it:(Array.isArray(o.it) ? o.it : []).map(i => ({n:String(i.n || ''), a:String(i.a || '')}))});
   else D.acts.unshift({id:String(o.id), n:o.n, t:o.t || '', o:o.o || '', d:o.d || '', p:o.p || '', m:o.m || '', u:'', at:[], dr:Array.isArray(o.dr) ? o.dr : [], app:1});
+}
+{ // Liens des ateliers créés dans l'appli : activité inconnue => étape sans fiche ; sinon l'activité affiche l'atelier.
+  const acts = {}; for (const a of D.acts) acts[a.id] = a;
+  for (const w of D.ateliers) if (w.app) for (const i of w.it) { if (acts[i.a]) acts[i.a].at.push(w.id); else i.a = null; }
 }
 {
 
@@ -238,7 +244,7 @@ function detail(id) {
     h += `<dl>${row('Catégorie', x.cat)}${row('Public', x.p)}</dl>`;
   }
   if (k === 's') h += x.l ? `<p><a href="${esc(x.l)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--deep);color:var(--onDeep);font-weight:800;text-decoration:none">🔗 Ouvrir le support</a></p>` : '<p class="note">Ce support est disponible auprès de l\'équipe Dycie.</p>';
-  $('#s-body').innerHTML = h;
+  $('#s-body').innerHTML = h.replace('<dl></dl>', '');
   const s = $('#sheet'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
   s.querySelector('article').scrollTop = 0; s.querySelector('article').focus();
   const v = {a:'activites', w:'ateliers', j:'journees', s:'supports'}[k];
