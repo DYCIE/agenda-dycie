@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils et activités Dycie</title>
+<meta name="claude:search" content="Répertoire des outils pédagogiques de Dycie : journées de formation, ateliers et activités d'animation, avec leurs supports. On y cherche une activité, on la filtre par type, public et durée, et on ouvre sa fiche avec objectif, matériel, déroulé pas à pas et ateliers où elle sert. Même style que l'agenda Dycie : onglets en pilule, titres arrondis, cartes blanches sur fond menthe, pensée pour le téléphone.">
+<meta name="theme-color" content="#dcebe8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10292a" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--top:light-dark(#dcebe8,#10292a);--bg:light-dark(#f1f0eb,#0d2223);--ink:light-dark(#153234,#e6f0ee);--soft:light-dark(#5f6b6a,#9fb8b5);
+--card:light-dark(#ffffff,#163638);--line:light-dark(#e4e1d8,#24474a);--deep:light-dark(#134e4a,#dcebe8);--onDeep:light-dark(#ffffff,#10292a);
+--title:light-dark(#1d7591,#6cc3dc);--acc:light-dark(#c43a31,#ff8a7a);--chip:light-dark(#eef5f3,#1d3f42);--info:light-dark(#e3eff3,#1a3b44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:linear-gradient(180deg,var(--top) 0,var(--bg) 520px) no-repeat,var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,h4,.levels b,.card strong,nav.top a,.logo,button,.tag{font-family:Nunito,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{padding-block:18px 8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:30px;letter-spacing:-.5px;color:var(--deep);text-decoration:none}
+nav.top{display:flex;gap:4px;background:var(--card);padding:6px;border-radius:999px;box-shadow:0 6px 20px rgb(16 41 42 / .12);border:1px solid var(--line)}
+nav.top a{text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:800;font-size:17px;color:var(--soft);white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px}
+nav.top a[aria-current]{background:var(--deep);color:var(--onDeep)}
+nav.top a:hover:not([aria-current]){color:var(--ink)}
+@media(max-width:520px){nav.top a{padding:8px 12px;font-size:15px}}
+.hero{text-align:center;padding:30px 0 10px}
+h1{font-weight:900;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 10px;color:var(--title)}
+.lead{color:var(--soft);font-weight:600;max-width:46ch;margin:0 auto 26px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.levels button{background:var(--card);border:1px solid var(--line);padding:14px 16px;text-align:left;cursor:pointer;border-radius:18px;color:var(--ink);min-height:44px;box-shadow:0 2px 8px rgb(16 41 42 / .05)}
+.levels button b{display:block;font-size:clamp(26px,4vw,34px);font-weight:900;line-height:1;color:var(--title)}
+.levels button span{font-weight:800;font-family:Nunito,sans-serif;font-size:15px}
+.levels button small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.levels button[aria-selected=true]{background:var(--deep);color:var(--onDeep);border-color:var(--deep);box-shadow:0 8px 20px rgb(16 41 42 / .2)}
+.levels button[aria-selected=true] b{color:var(--onDeep)}
+.levels button[aria-selected=true] small{color:inherit;opacity:.75}
+@media(max-width:640px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input,.bar select{height:48px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 18px;font-size:16px;font-weight:600}
+.bar select{font-family:Nunito,sans-serif;font-weight:800;cursor:pointer}
+#q{flex:1 1 240px}
+.bar select{flex:0 1 auto;max-width:100%}
+#reset{height:48px;border:0;background:none;color:var(--title);font-weight:800;cursor:pointer;padding:0 10px}
+#count{color:var(--soft);font-size:14px;width:100%;padding-left:6px}
+@media(max-width:640px){.bar{position:static}.bar select{flex:1 1 40%}}
+main{padding-block:10px 60px}
+h2{font-size:15px;font-weight:900;margin:30px 0 12px;display:flex;gap:10px;align-items:baseline;text-transform:uppercase;letter-spacing:.06em;color:var(--deep)}
+h2 small{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:18px;padding:16px 18px;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgb(16 41 42 / .06)}
+.card:hover{box-shadow:0 8px 22px rgb(16 41 42 / .14)}
+.card em{display:block;font-style:normal;font-family:Nunito,sans-serif;font-weight:900;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.card strong{display:block;font-size:19px;line-height:1.25;font-weight:800}
+.card p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:13px;font-weight:700;background:var(--info);border-radius:999px;padding:3px 11px;color:var(--ink)}
+.tag.acc{background:var(--deep);color:var(--onDeep)}
+.empty{padding:40px 0;color:var(--soft);text-align:center}
+#sheet{position:fixed;inset:0;z-index:20;display:none}
+#sheet.on{display:block}
+#sheet .veil{position:absolute;inset:0;background:rgb(8 20 21 / .5)}
+#sheet article{position:absolute;top:0;right:0;bottom:0;width:min(580px,100%);background:var(--bg);overflow-y:auto;padding:20px max(16px,4vw) 40px;box-shadow:-10px 0 40px rgb(0 0 0 / .25)}
+#sheet article:focus{outline:none}
+#sheet .close{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+.kind{font-family:Nunito,sans-serif;font-weight:900;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin:8px 0 0}
+#sheet h3{font-size:clamp(26px,4vw,32px);font-weight:900;line-height:1.1;margin:6px 0 16px;color:var(--ink)}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px 14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+dt{color:var(--soft);font-size:14px;font-weight:700;padding-top:2px}
+dd{margin:0}
+@media(max-width:420px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}dt{padding:0}}
+h4{font-size:18px;font-weight:900;margin:24px 0 10px}
+.trail{font-size:15px;color:var(--soft);margin:0 0 12px}
+.trail a{color:var(--title);font-weight:700}
+ul.links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.links li>a,ul.links li>span{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:48px;align-items:center;font-weight:600}
+ul.links li>span{color:var(--soft);background:none;border-style:dashed;font-weight:400}
+ul.links li>a:hover{border-color:var(--deep)}
+ul.links em{font-style:normal;font-size:13px;color:var(--soft);flex:none;font-weight:400}
+.note{font-size:14px;color:var(--soft)}
+ol.steps{margin:0;padding:14px 16px 14px 2.4em;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+ol.steps li::marker{color:var(--deep);font-weight:900;font-family:Nunito,sans-serif}
+.vx,.ds{margin:0 0 10px;padding:12px 16px;background:var(--info);border-radius:14px}
+.ds{margin-top:14px}
+footer{border-top:1px solid var(--line);padding-block:20px;font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){#sheet.on article{animation:in .18s ease-out}@keyframes in{from{transform:translateX(30px);opacity:.4}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="logo" href="https://dycie.github.io/agenda-dycie/">Dycie</a>
+      <nav class="top" aria-label="Pages Dycie">
+        <a href="../">📅 Agenda</a>
+        <a href="../">🧭 Mon plan</a>
+        <a href="#activites" aria-current="page">🧰 Outils</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>Outils</h1>
+      <p class="lead">Journées, ateliers et activités : trouve une animation et lis son déroulé pas à pas.</p>
+    </div>
+    <div class="levels" role="tablist" aria-label="Niveaux">
+      <button role="tab" id="t-journees" data-v="journees"><b id="n-journees"></b><span>Journées et formations</span><small>regroupent des ateliers</small></button>
+      <button role="tab" id="t-ateliers" data-v="ateliers"><b id="n-ateliers"></b><span>Ateliers</span><small>enchaînent des activités</small></button>
+      <button role="tab" id="t-activites" data-v="activites"><b id="n-activites"></b><span>Activités</span><small>triées par type</small></button>
+      <button role="tab" id="t-supports" data-v="supports"><b id="n-supports"></b><span>Supports et fiches</span><small>livrets, boîtes à outils</small></button>
+    </div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Rechercher un nom, un objectif, une consigne…" aria-label="Rechercher">
+    <select id="f-type" aria-label="Type"><option value="">Tous les types</option></select>
+    <select id="f-pub" aria-label="Public"><option value="">Tous les publics</option></select>
+    <select id="f-dur" aria-label="Durée"><option value="">Toutes les durées</option></select>
+    <button id="reset" type="button">Effacer</button>
+    <div id="count" aria-live="polite"></div>
+  </div>
+</div>
+<main class="wrap" id="list"></main>
+<footer><div class="wrap">Répertoire des outils pédagogiques Dycie, décembre 2026. Tout le contenu est dans cette page : aucun compte n'est nécessaire. Les documents administratifs et nominatifs n'y figurent pas.</div></footer>
+<div id="sheet" aria-hidden="true">
+  <div class="veil" data-close></div>
+  <article role="dialog" aria-modal="true" aria-labelledby="s-title" tabindex="-1">
+    <button class="close" type="button" data-close aria-label="Fermer">×</button>
+    <div id="s-body"></div>
+  </article>
+</div>
+
+<script>
+fetch('outils.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(D => {
+{
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const byId = {};
+for (const k of ['acts','ateliers','journees','supports']) for (const x of D[k]) byId[x.id] = x;
+
+const TYPES = ['Brise-glace','Énergiseur','Cohésion & coopération','Intelligence collective','Créativité','Expression & émotions','Prise de parole',"Posture d'animateur",'Réflexion & positionnement','Appartenance','Médiation & conflits','Pair-aidance','Accrochage','Mener un projet','Clôture & évaluation'];
+const PUBS = [['Primaire',/primaire/],['Secondaire',/secondaire|1re/],['Délégués',/delegu/],['Ambassadeurs',/ambassad/],['Adultes',/adulte|equipe|enseignant|parent|benevol/],['Élèves et jeunes',/eleve|jeune|delegu|ambassad/]];
+const pubsOf = p => { const f = fold(p); return PUBS.filter(([, r]) => r.test(f)).map(([n]) => n); };
+const mins = d => { const f = fold(d); if (!f) return null; let m = f.match(/(\d+)\s*h\s*(\d+)?/); if (m) return +m[1]*60 + (+m[2]||0); m = f.match(/(\d+)/); return m ? +m[1] : null; };
+const DURS = [['Courte (10 min ou moins)', m => m !== null && m <= 10], ['11 à 20 min', m => m > 10 && m <= 20], ['21 à 45 min', m => m > 20 && m <= 45], ['Plus de 45 min', m => m > 45], ['Durée non précisée', m => m === null]];
+const VIEWS = {activites:'acts', ateliers:'ateliers', journees:'journees', supports:'supports'};
+const KIND = {a:'Activité', w:'Atelier', j:'Journée ou formation', s:'Support'};
+
+for (const v in VIEWS) $('#n-' + v).textContent = D[VIEWS[v]].length;
+const fill = (sel, arr) => sel.insertAdjacentHTML('beforeend', arr.map(x => `<option>${esc(x)}</option>`).join(''));
+fill($('#f-type'), TYPES); fill($('#f-pub'), PUBS.map(p => p[0])); fill($('#f-dur'), DURS.map(d => d[0]));
+
+let view = 'activites';
+const text = x => fold([x.n, x.t, x.o, x.m, x.p, x.u, x.th, x.pt, x.f, x.tx, x.cat, x.ds, ...(x.dr||[]), ...(x.vx||[]), ...(x.it||[]).map(i => i.n)].join(' '));
+const ateliersOf = a => a.at.map(id => byId[id]);
+const journeesOfAct = a => [...new Set(ateliersOf(a).map(w => w.j).filter(Boolean))].map(id => byId[id]);
+
+function pass(x) {
+  const q = fold($('#q').value.trim()), t = $('#f-type').value, p = $('#f-pub').value, d = $('#f-dur').value;
+  if (q && !q.split(/\s+/).every(w => text(x).includes(w))) return false;
+  if (t && view === 'activites' && x.t !== t) return false;
+  if (p && !pubsOf(x.p).includes(p)) return false;
+  if (d) { const m = mins(x.d ?? x.f); if (!DURS.find(z => z[0] === d)[1](m)) return false; }
+  return true;
+}
+
+const card = (x, body, tags, lab) => `<a class="card" href="#${x.id}">${lab ? `<em>${esc(lab)}</em>` : ''}<strong>${esc(x.n)}</strong>${body ? `<p>${esc(body)}</p>` : ''}<div class="meta">${tags.filter(Boolean).map(t => `<span class="tag${t.acc ? ' acc' : ''}">${esc(t.s ?? t)}</span>`).join('')}</div></a>`;
+const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+
+function render() {
+  for (const v in VIEWS) $('#t-' + v).setAttribute('aria-selected', v === view);
+  $('#f-type').hidden = view !== 'activites';
+  $('#f-dur').hidden = view === 'supports' || view === 'journees';
+  const all = D[VIEWS[view]], items = all.filter(pass);
+  $('#count').textContent = items.length === all.length ? `${all.length} au total` : `${items.length} sur ${all.length}`;
+  let h = '';
+  if (view === 'activites') {
+    for (const t of TYPES) {
+      const g = items.filter(a => a.t === t); if (!g.length) continue;
+      h += `<h2>${esc(t)} <small>${g.length}</small></h2><div class="grid">` + g.map(a => card(a, a.o, [a.d, a.p, a.at.length ? {s: plural(a.at.length, 'atelier'), acc: 1} : ''], a.t)).join('') + '</div>';
+    }
+  } else if (view === 'ateliers') {
+    h = '<div class="grid" style="margin-top:8px">' + items.map(w => card(w, w.th, [w.d, w.p, w.it.length ? {s: plural(w.it.length, 'activité'), acc: 1} : ''], w.j ? byId[w.j].n : w.pt)).join('') + '</div>';
+  } else if (view === 'journees') {
+    h = '<div class="grid" style="margin-top:8px">' + items.map(j => card(j, j.f, [j.p, j.w.length ? {s: plural(j.w.length, 'atelier'), acc: 1} : ''], /carrefour/i.test(j.n) ? 'Carrefour' : /week-end|séjour/i.test(j.n) ? 'Week-end' : 'Formation')).join('') + '</div>';
+  } else {
+    const cats = [...new Set(items.map(s => s.cat))];
+    for (const c of cats) { const g = items.filter(s => s.cat === c); h += `<h2>${esc(c)} <small>${g.length}</small></h2><div class="grid">` + g.map(s => card(s, '', [s.p], s.cat)).join('') + '</div>'; }
+  }
+  $('#list').innerHTML = h || '<p class="empty">Rien ne correspond. Essayez un autre mot ou effacez les filtres.</p>';
+}
+
+const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+const steps = x => (x.dr && x.dr.length ? `<h4>Déroulé</h4><ol class="steps">${x.dr.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : (x.vx ? '' : '<p class="note">Le déroulé de cette activité n\'est pas encore écrit.</p>')) + (x.vx && x.vx.length ? `<h4>${x.dr && x.dr.length ? 'Variantes' : 'Déroulé'}</h4>${x.vx.map(s => `<p class="vx">${esc(s)}</p>`).join('')}` : '');
+const li = (x, sub) => `<li><a href="#${x.id}"><span>${esc(x.n)}</span>${sub ? `<em>${esc(sub)}</em>` : ''}</a></li>`;
+
+function detail(id) {
+  const x = byId[id]; if (!x) return close(true);
+  const k = id[0]; let h = `<p class="kind">${KIND[k]}${k === 'a' && x.t ? ' · ' + esc(x.t) : ''}</p><h3 id="s-title">${esc(x.n)}</h3>`;
+  if (k === 'a') {
+    const js = journeesOfAct(x);
+    h += `<dl>${row('Objectif', x.o)}${row('Durée', x.d)}${row('Public', x.p)}${row('Matériel', x.m)}</dl>` + steps(x);
+    h += `<h4>Utilisée dans ${x.at.length ? plural(x.at.length, 'atelier') : 'aucun atelier relié'}</h4>`;
+    h += x.at.length ? `<ul class="links">${ateliersOf(x).map(w => li(w, w.j ? byId[w.j].n : '')).join('')}</ul>` : '';
+    if (js.length) h += `<h4>Dans les journées</h4><ul class="links">${js.map(j => li(j, j.f)).join('')}</ul>`;
+    if (x.u) h += `<p class="note">Repérée aussi dans : ${esc(x.u)}</p>`;
+  } else if (k === 'w') {
+    const j = x.j && byId[x.j];
+    h += `<p class="trail">${j ? `Fait partie de <a href="#${j.id}">${esc(j.n)}</a>` : x.pt ? 'Contexte : ' + esc(x.pt) : ''}</p>`;
+    h += `<dl>${row('Thème', x.th)}${row('Durée', x.d)}${row('Public', x.p)}</dl>` + (x.ds ? `<p class="ds">${esc(x.ds)}</p>` : '');
+    if (x.it.length) h += `<h4>Déroulé : ${plural(x.it.length, 'étape')}</h4><ul class="links">${x.it.map(i => i.a ? li(byId[i.a], byId[i.a].t) : `<li><span>${esc(i.n)}</span></li>`).join('')}</ul><p class="note">Les étapes en pointillés n'ont pas encore de fiche activité.</p>`;
+    else h += '<p class="note">Le déroulé de cet atelier n\'est pas encore décrit.</p>';
+  } else if (k === 'j') {
+    h += `<dl>${row('Format', x.f)}${row('Public', x.p)}</dl>`;
+    if (x.w.length) h += `<h4>${plural(x.w.length, 'atelier')}</h4><ul class="links">${x.w.map(id => { const w = byId[id]; return li(w, w.d); }).join('')}</ul>`;
+    if (x.tx) h += `<h4>Programme</h4><p>${esc(x.tx)}</p>`;
+    if (!x.w.length && !x.tx) h += '<p class="note">Le programme n\'est pas encore décrit : voir la source.</p>';
+  } else {
+    h += `<dl>${row('Catégorie', x.cat)}${row('Public', x.p)}</dl>`;
+  }
+  if (k === 's') h += '<p class="note">Ce support est disponible auprès de l\'équipe Dycie.</p>';
+  $('#s-body').innerHTML = h;
+  const s = $('#sheet'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false');
+  s.querySelector('article').scrollTop = 0; s.querySelector('article').focus();
+  const v = {a:'activites', w:'ateliers', j:'journees', s:'supports'}[k];
+  if (v !== view) { view = v; render(); }
+}
+function close(replace) {
+  const s = $('#sheet'); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true');
+  if (replace !== false && /^#[awjs]-/.test(location.hash)) history.pushState(null, '', '#' + view);
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  if (VIEWS[h]) { view = h; close(false); render(); }
+  else if (/^[awjs]-/.test(h)) detail(h);
+  else { close(false); render(); }
+}
+
+document.querySelectorAll('.levels button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.v; }));
+['#q', '#f-type', '#f-pub', '#f-dur'].forEach(s => $(s).addEventListener('input', render));
+$('#reset').addEventListener('click', () => { $('#q').value = ''; ['#f-type', '#f-pub', '#f-dur'].forEach(s => $(s).value = ''); render(); });
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close()));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) close(); });
+window.addEventListener('hashchange', route);
+route();
+}
+
+}).catch(()=>{document.querySelector('main, body').insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:20px">Impossible de charger les outils. Vérifie ta connexion et recharge la page.</p>')});
+</script>
+</body>
+</html>
