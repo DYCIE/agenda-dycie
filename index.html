@@ -23,5 +23,15 @@
 </head>
 <body>
   <iframe src="https://script.google.com/macros/s/AKfycbxD7vDiEnUmL2YK2G5YtIbnLPUjoLHbEDZ8W9hh7ixvdtf0hJRBnEX25S5eURObH8kx/exec" title="Agenda DYCIE" allow="clipboard-write"></iframe>
+  <script>
+    // Depuis la page Outils (« Ajouter un outil », « Outils des animations ») : l'appli ouvre directement la bonne fenêtre.
+    (function () {
+      var o = new URLSearchParams(location.search).get('ouvrir');
+      if (!/^(ajout|animations|ecoles)$/.test(o || '')) return;
+      var f = document.querySelector('iframe');
+      f.src = f.src + '?ouvrir=' + o;
+      history.replaceState(null, '', location.pathname);
+    })();
+  </script>
 </body>
 </html>
